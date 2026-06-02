@@ -1,0 +1,10 @@
+[tool.poetry]
+name = "poetry-basic-fixture"
+version = "1.0.0"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+django = "^5.0.0"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.8.0"

@@ -1,0 +1,49 @@
+{
+  "packages": {
+    "pkg:npm/fast-json-x@1.2.0": {
+      "license": "MIT",
+      "latestVersion": "1.2.3",
+      "daysSinceRelease": 20,
+      "daysSinceCommit": 12,
+      "maintainers": 3,
+      "downloadsLastMonth": 80000,
+      "advisories": [
+        {
+          "id": "GHSA-fast-json-x",
+          "severity": "critical",
+          "title": "Critical prototype pollution in fast-json-x",
+          "fixedVersion": "1.2.3",
+          "url": "https://github.com/advisories/GHSA-fast-json-x"
+        }
+      ]
+    },
+    "pkg:npm/left-pad-plus@0.0.2": {
+      "license": "MIT",
+      "latestVersion": "0.0.2",
+      "daysSinceRelease": 4,
+      "daysSinceCommit": 4,
+      "maintainers": 1,
+      "downloadsLastMonth": 12,
+      "installScripts": ["postinstall"],
+      "suspiciousSimilarTo": "left-pad"
+    },
+    "pkg:npm/no-license-lib@0.1.0": {
+      "license": null,
+      "latestVersion": "0.1.0",
+      "daysSinceRelease": 900,
+      "daysSinceCommit": 900,
+      "maintainers": 1,
+      "downloadsLastMonth": 50
+    },
+    "pkg:npm/legacy-request@2.0.0": {
+      "license": "Apache-2.0",
+      "latestVersion": "2.0.0",
+      "daysSinceRelease": 1600,
+      "daysSinceCommit": 1600,
+      "maintainers": 0,
+      "downloadsLastMonth": 100,
+      "archived": true,
+      "deprecated": "Package is no longer maintained"
+    }
+  }
+}

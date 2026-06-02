@@ -1,0 +1,4 @@
+version: 1
+risk:
+  maxRepositoryScore: 70
+  maxDependencyScore: 85

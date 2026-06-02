@@ -1,0 +1,28 @@
+{
+  "name": "@dependency-risk-radar/core",
+  "version": "1.0.0",
+  "description": "Core scanning, risk, policy, and reporting library for Dependency Risk Radar.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run packages/core"
+  }
+}

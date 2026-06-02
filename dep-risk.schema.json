@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dependency-risk-radar.dev/schemas/dep-risk.config.schema.json",
+  "title": "Dependency Risk Radar configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "ecosystems": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "npm": { "type": "boolean" },
+        "python": { "type": "boolean" }
+      }
+    },
+    "scan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "include": { "type": "array", "items": { "type": "string" } },
+        "exclude": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxRepositoryScore": { "type": "number", "minimum": 0, "maximum": 100 },
+        "maxDependencyScore": { "type": "number", "minimum": 0, "maximum": 100 },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vulnerability": { "type": "number", "minimum": 0 },
+            "maintenance": { "type": "number", "minimum": 0 },
+            "license": { "type": "number", "minimum": 0 },
+            "integrity": { "type": "number", "minimum": 0 },
+            "popularity": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "vulnerabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "failOn": { "type": "array", "items": { "$ref": "#/$defs/severity" } },
+        "warnOn": { "type": "array", "items": { "$ref": "#/$defs/severity" } },
+        "ignore": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ignoreRule" }
+        }
+      }
+    },
+    "licenses": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allow": { "type": "array", "items": { "type": "string" } },
+        "deny": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "maintenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "warnIfNoReleaseDays": { "type": "number", "minimum": 0 },
+        "failIfNoReleaseDays": { "type": "number", "minimum": 0 },
+        "warnIfArchived": { "type": "boolean" }
+      }
+    },
+    "scripts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "warnOnInstallScripts": { "type": "boolean" },
+        "failOnInstallScripts": { "type": "boolean" }
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formats": { "type": "array", "items": { "$ref": "#/$defs/format" } },
+        "outputDir": { "type": "string" }
+      }
+    },
+    "github": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "commentPr": { "type": "boolean" },
+        "annotate": { "type": "boolean" },
+        "collapsePassingReport": { "type": "boolean" }
+      }
+    }
+  },
+  "required": ["version"],
+  "$defs": {
+    "severity": {
+      "type": "string",
+      "enum": ["info", "low", "medium", "high", "critical"]
+    },
+    "format": {
+      "type": "string",
+      "enum": ["table", "json", "markdown", "sarif", "cyclonedx"]
+    },
+    "ignoreRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "package": { "type": "string" },
+        "reason": { "type": "string" },
+        "expires": { "type": "string", "format": "date" }
+      },
+      "required": ["id", "package", "reason", "expires"]
+    }
+  }
+}

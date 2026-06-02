@@ -1,0 +1,11 @@
+{
+  "name": "npm-workspaces-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "dependencies": {
+    "root-only-lib": "^1.0.0"
+  }
+}

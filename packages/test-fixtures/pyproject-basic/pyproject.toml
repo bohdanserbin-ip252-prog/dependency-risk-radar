@@ -1,0 +1,12 @@
+[project]
+name = "pyproject-basic-fixture"
+version = "1.0.0"
+dependencies = [
+  "httpx==0.27.0",
+  "rich>=13.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy==1.10.0"
+]

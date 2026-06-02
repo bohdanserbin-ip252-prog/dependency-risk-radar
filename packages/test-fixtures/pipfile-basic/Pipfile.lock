@@ -1,0 +1,17 @@
+{
+  "_meta": {
+    "requires": {
+      "python_version": "3.11"
+    }
+  },
+  "default": {
+    "flask": {
+      "version": "==3.0.0"
+    }
+  },
+  "develop": {
+    "black": {
+      "version": "==24.8.0"
+    }
+  }
+}

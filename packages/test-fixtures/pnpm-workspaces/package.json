@@ -1,0 +1,11 @@
+{
+  "name": "pnpm-workspaces-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "workspace-root-lib": "^2.0.0"
+  },
+  "devDependencies": {
+    "workspace-dev-tool": "^1.0.0"
+  }
+}

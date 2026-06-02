@@ -1,0 +1,3 @@
+requests==2.31.0
+unpinned-lib>=1.0
+internal-tool

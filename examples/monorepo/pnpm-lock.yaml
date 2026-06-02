@@ -1,0 +1,19 @@
+lockfileVersion: "9.0"
+importers:
+  .:
+    dependencies:
+      workspace-root-lib:
+        specifier: ^2.0.0
+        version: 2.1.0
+  apps/web:
+    dependencies:
+      web-only-lib:
+        specifier: ^3.0.0
+        version: 3.0.1
+packages:
+  workspace-root-lib@2.1.0:
+    resolution:
+      integrity: sha512-root
+  web-only-lib@3.0.1:
+    resolution:
+      integrity: sha512-web

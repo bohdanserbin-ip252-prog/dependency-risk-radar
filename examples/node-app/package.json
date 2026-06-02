@@ -1,0 +1,8 @@
+{
+  "name": "dep-risk-example-node-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "fast-json-x": "^1.2.0"
+  }
+}

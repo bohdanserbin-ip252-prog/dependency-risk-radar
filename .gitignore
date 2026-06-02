@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+.cache/
+.goal-loop/
+.tsbuildinfo/
+dep-risk-reports/
+*.log
+.DS_Store

@@ -1,0 +1,47 @@
+{
+  "name": "dependency-risk-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Explainable dependency supply-chain risk scanner for CLI and GitHub Actions.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/cli",
+    "packages/github-action"
+  ],
+  "scripts": {
+    "build": "npm run build:ts && npm run build:action",
+    "build:action": "ncc build packages/github-action/src/index.ts --target es2022 --out packages/github-action/dist --source-map --license licenses.txt",
+    "build:ts": "tsc -b packages/core packages/cli packages/github-action",
+    "clean": "rm -rf packages/*/dist packages/*/.tsbuildinfo coverage",
+    "pack:dry-run": "npm pack --workspaces --dry-run",
+    "verify:release": "node scripts/verify-release.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -b --pretty false packages/core packages/cli packages/github-action",
+    "lint": "npm run typecheck",
+    "dep-risk": "tsx packages/cli/src/index.ts"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/exec": "^3.0.0",
+    "@actions/github": "^9.1.1",
+    "commander": "^14.0.2",
+    "semver": "^7.7.3",
+    "smol-toml": "^1.4.2",
+    "yaml": "^2.8.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.2",
+    "@types/semver": "^7.7.1",
+    "@vercel/ncc": "^0.38.4",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^4.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

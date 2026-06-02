@@ -1,0 +1,27 @@
+{
+  "packages": {
+    "pkg:pypi/requests@2.31.0": {
+      "license": "Apache-2.0",
+      "latestVersion": "2.32.4",
+      "daysSinceRelease": 180,
+      "daysSinceCommit": 30,
+      "maintainers": 4,
+      "downloadsLastMonth": 10000000
+    },
+    "pkg:pypi/unpinned-lib@unknown": {
+      "license": "Unknown",
+      "daysSinceRelease": 1200,
+      "daysSinceCommit": 1200,
+      "maintainers": 1,
+      "downloadsLastMonth": 4
+    },
+    "pkg:pypi/internal-tool@unknown": {
+      "license": "MIT",
+      "private": true,
+      "daysSinceRelease": 10,
+      "daysSinceCommit": 10,
+      "maintainers": 2,
+      "downloadsLastMonth": 0
+    }
+  }
+}

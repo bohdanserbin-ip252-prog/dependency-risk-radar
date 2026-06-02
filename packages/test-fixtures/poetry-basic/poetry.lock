@@ -1,0 +1,13 @@
+[[package]]
+name = "django"
+version = "5.0.3"
+description = "A high-level Python web framework."
+optional = false
+python-versions = ">=3.10"
+
+[[package]]
+name = "ruff"
+version = "0.8.4"
+description = "An extremely fast Python linter."
+optional = false
+python-versions = ">=3.7"

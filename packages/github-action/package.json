@@ -1,0 +1,32 @@
+{
+  "name": "@dependency-risk-radar/github-action",
+  "version": "1.0.0",
+  "description": "GitHub Action wrapper for Dependency Risk Radar.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@dependency-risk-radar/core": "1.0.0"
+  },
+  "files": [
+    "action.yml",
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run packages/github-action"
+  }
+}

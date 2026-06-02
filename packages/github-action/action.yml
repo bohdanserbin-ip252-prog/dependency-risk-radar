@@ -1,0 +1,34 @@
+name: Dependency Risk Radar
+description: Explain dependency supply-chain risk and enforce policy gates.
+author: Dependency Risk Radar
+inputs:
+  config:
+    description: Path to config file
+    required: false
+    default: dep-risk.config.yaml
+  format:
+    description: Comma-separated report formats
+    required: false
+    default: markdown,json
+  comment-pr:
+    description: Add PR comment
+    required: false
+    default: "true"
+  fail-on-policy:
+    description: Fail workflow when policy fails
+    required: false
+    default: "true"
+  token:
+    description: GitHub token
+    required: false
+    default: ${{ github.token }}
+outputs:
+  repository-risk-score:
+    description: Repository risk score
+  policy-status:
+    description: Policy status
+  report-path:
+    description: Generated report path
+runs:
+  using: node20
+  main: dist/index.js
